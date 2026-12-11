@@ -1,11 +1,46 @@
+import logging
 import random
+import re
 import string
 from datetime import datetime, timedelta, timezone
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 from app.db.models import OTPRecord, Farmer
 from app.core.config import settings
 from app.core.security import validate_indian_phone, normalize_indian_phone, create_access_token
 from app.services.twofactor_otp import get_twofactor_provider, _to_e164
+
+logger = logging.getLogger("farmo.otp")
+
+# Message returned to the client for any database failure. Never include the
+# underlying exception: SQLAlchemy connection errors embed the DATABASE_URL,
+# and that URL contains the database password.
+DB_ERROR_MESSAGE = "Unable to save your request. Please try again."
+
+
+def _safe_db_error(exc: BaseException) -> str:
+    """Stringify a database exception with credentials redacted."""
+    msg = f"{type(exc).__name__}: {exc}"
+    url = settings.DATABASE_URL or ""
+    if url:
+        msg = msg.replace(url, "<database-url>")
+    # Redact any remaining "scheme://user:password@" userinfo.
+    msg = re.sub(r"(?i)\b[a-z0-9+.-]+://[^@\s/@]+@", "<scheme>://<redacted>@", msg)
+    return msg[:300]
+
+
+def _db_failure(db: Session, exc: BaseException, operation: str) -> dict:
+    """Roll back a broken session and answer with a safe, coded error."""
+    try:
+        db.rollback()
+    except Exception:  # noqa: BLE001 - rollback must never mask the real error
+        logger.warning("OTP %s: rollback failed", operation)
+    logger.error("OTP %s database error: %s", operation, _safe_db_error(exc))
+    return {
+        "success": False,
+        "error_code": "OTP_DATABASE_ERROR",
+        "message": DB_ERROR_MESSAGE,
+    }
 
 
 def _provider_configured() -> bool:
@@ -23,7 +58,13 @@ def send_otp(phone: str, db: Session) -> dict:
     cleaned = normalize_indian_phone(phone)
     if not validate_indian_phone(cleaned):
         return {"success": False, "error_code": "INVALID_PHONE_NUMBER", "message": "Invalid Indian phone number format"}
+    try:
+        return _send_otp_impl(cleaned, db)
+    except SQLAlchemyError as exc:
+        return _db_failure(db, exc, "send")
 
+
+def _send_otp_impl(cleaned: str, db: Session) -> dict:
     now = datetime.now(timezone.utc)
     recent_otp = (
         db.query(OTPRecord)
@@ -47,7 +88,16 @@ def send_otp(phone: str, db: Session) -> dict:
     otp_code = generate_otp()
     expires_at = now + timedelta(seconds=settings.OTP_EXPIRY_SECONDS)
 
-    if settings.DEMO_MODE or not _provider_configured():
+    if not settings.DEMO_MODE and not _provider_configured():
+        # Real SMS mode with no key configured. Fail loudly: returning success
+        # here would leave the user waiting for a code that was never sent.
+        return {
+            "success": False,
+            "error_code": "OTP_PROVIDER_NOT_CONFIGURED",
+            "message": "SMS provider is not configured",
+        }
+
+    if settings.DEMO_MODE:
         otp_record = OTPRecord(
             phone=cleaned,
             otp_code=otp_code,
@@ -59,14 +109,12 @@ def send_otp(phone: str, db: Session) -> dict:
         db.add(otp_record)
         db.commit()
 
-        response = {
+        return {
             "success": True,
-            "message": "Demo OTP generated" if settings.DEMO_MODE else "OTP sent successfully",
-            "demo_mode": settings.DEMO_MODE,
+            "message": "Demo OTP generated",
+            "demo_mode": True,
+            "demo_otp": otp_code,
         }
-        if settings.DEMO_MODE:
-            response["demo_otp"] = otp_code
-        return response
     else:
         provider = get_twofactor_provider()
         e164 = _to_e164(cleaned)
@@ -105,6 +153,13 @@ def verify_otp(phone: str, otp: str, db: Session) -> dict:
     if len(otp) != 6 or not otp.isdigit():
         return {"success": False, "error_code": "INVALID_OTP", "message": "OTP must be 6 digits"}
 
+    try:
+        return _verify_otp_impl(cleaned, otp, db)
+    except SQLAlchemyError as exc:
+        return _db_failure(db, exc, "verify")
+
+
+def _verify_otp_impl(cleaned: str, otp: str, db: Session) -> dict:
     now = datetime.now(timezone.utc)
     otp_record = (
         db.query(OTPRecord)

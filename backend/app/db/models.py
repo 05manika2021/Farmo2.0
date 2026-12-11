@@ -112,7 +112,9 @@ class OTPRecord(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     phone = Column(String(15), nullable=False, index=True)
-    otp_code = Column(String(6), nullable=False)
+    # Not 6: real-SMS mode stores "2f:<2Factor session id>", which is longer
+    # than the OTP itself. PostgreSQL rejects VARCHAR(6) values that overflow.
+    otp_code = Column(String(64), nullable=False)
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
     expires_at = Column(DateTime, nullable=False)
     is_used = Column(Boolean, default=False)

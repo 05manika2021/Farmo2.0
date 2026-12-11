@@ -39,8 +39,25 @@ async function apiFetch<T = unknown>(
     if (!res.ok) {
       try {
         const errorBody = await res.json();
-        const errorCode = errorBody?.detail?.error_code || errorBody?.error_code;
-        const errorMessage = errorBody?.detail?.message || errorBody?.message;
+        // FastAPI HTTPException → {detail:{error_code,message}}
+        // Global handlers  → {error:{code,message}}
+        // 422 validation   → {detail:[{msg,...}]}
+        const detail = errorBody?.detail;
+        const detailObj = detail && !Array.isArray(detail) ? detail : null;
+        const validationMsg =
+          Array.isArray(detail) && detail.length
+            ? String(detail[0]?.msg || detail[0]?.message || '')
+            : '';
+        const errorCode =
+          detailObj?.error_code ||
+          errorBody?.error_code ||
+          errorBody?.error?.code ||
+          (validationMsg ? 'VALIDATION_ERROR' : undefined);
+        const errorMessage =
+          detailObj?.message ||
+          errorBody?.message ||
+          errorBody?.error?.message ||
+          validationMsg;
         if (errorCode) {
           console.error(`API error: ${res.status} ${errorCode} on ${path}`);
           return { success: false, error_code: errorCode, message: errorMessage } as T;

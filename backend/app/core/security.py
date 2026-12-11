@@ -30,19 +30,24 @@ def decode_access_token(token: str) -> Optional[dict]:
         return None
 
 
-def validate_indian_phone(phone: str) -> bool:
-    cleaned = phone.strip().replace(" ", "").replace("-", "")
-    if cleaned.startswith("+91"):
-        cleaned = cleaned[3:]
-    elif cleaned.startswith("91") and len(cleaned) == 12:
-        cleaned = cleaned[2:]
-    return len(cleaned) == 10 and cleaned.isdigit()
-
-
 def normalize_indian_phone(phone: str) -> str:
     cleaned = phone.strip().replace(" ", "").replace("-", "")
     if cleaned.startswith("+91"):
         cleaned = cleaned[3:]
     elif cleaned.startswith("91") and len(cleaned) == 12:
         cleaned = cleaned[2:]
+    elif cleaned.startswith("0") and len(cleaned) > 10:
+        # Trunk prefix, e.g. "09876543210". The phone screen strips it too,
+        # so both sides must end up with the same 10 digits.
+        cleaned = cleaned[-10:]
     return cleaned
+
+
+def validate_indian_phone(phone: str) -> bool:
+    # Reuse the normaliser so validation and storage can never disagree.
+    cleaned = normalize_indian_phone(phone)
+    if len(cleaned) != 10 or not cleaned.isdigit():
+        return False
+    # Indian mobile numbers start with 6-9. Same rule the phone screen
+    # enforces, so frontend and backend reject identical input.
+    return cleaned[0] in "6789"

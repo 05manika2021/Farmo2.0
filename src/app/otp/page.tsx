@@ -14,6 +14,10 @@ const ERROR_TRANSLATIONS: Record<string, string> = {
   OTP_MAX_ATTEMPTS: 'otp.maxAttempts',
   OTP_NOT_FOUND: 'otp.notFound',
   OTP_VERIFICATION_FAILED: 'otp.incorrect',
+  OTP_RATE_LIMITED: 'phone.rateLimited',
+  OTP_DATABASE_ERROR: 'phone.databaseError',
+  OTP_PROVIDER_NOT_CONFIGURED: 'phone.providerNotConfigured',
+  INVALID_PHONE_NUMBER: 'phone.invalid',
 }
 
 export default function OTPPage() {
@@ -84,15 +88,23 @@ export default function OTPPage() {
 
   const handleResend = async () => {
     setTimer(30)
-    setResent(true)
     setError(false)
     setOtp(['', '', '', '', '', ''])
     try {
-      await resendOtp(state.phone)
+      const result = await resendOtp(state.phone) as { success: boolean; error_code?: string } | null
+      if (result?.success) {
+        setResent(true)
+        setTimeout(() => setResent(false), 3000)
+      } else {
+        // Rate limit, database or provider failure: show it instead of
+        // silently claiming the OTP was resent.
+        setError(true)
+        setErrorKey(result?.error_code || null)
+      }
     } catch {
-      // ignore resend errors
+      setError(true)
+      setErrorKey(null)
     }
-    setTimeout(() => setResent(false), 3000)
   }
 
   const filled = otp.every((d) => d !== '')
@@ -138,7 +150,7 @@ export default function OTPPage() {
               <line x1="8" y1="5" x2="8" y2="9" stroke="#DC2626" strokeWidth="1.5" strokeLinecap="round"/>
               <circle cx="8" cy="11" r="0.8" fill="#DC2626"/>
             </svg>
-            <p className="text-xs text-destructive font-medium">{errorKey && ERROR_TRANSLATIONS[errorKey] ? t(ERROR_TRANSLATIONS[errorKey]) : t('otp.incorrect')}</p>
+            <p className="text-xs text-destructive font-medium">{errorKey && ERROR_TRANSLATIONS[errorKey] ? t(ERROR_TRANSLATIONS[errorKey]) : t('otp.requestFailed')}</p>
           </div>
         )}
 

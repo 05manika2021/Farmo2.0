@@ -14,6 +14,7 @@ const ERROR_TRANSLATIONS: Record<string, string> = {
   INVALID_PHONE_NUMBER: 'phone.invalid',
   OTP_PROVIDER_NOT_CONFIGURED: 'phone.providerNotConfigured',
   PROVIDER_NOT_CONFIGURED: 'phone.providerNotConfigured',
+  OTP_DATABASE_ERROR: 'phone.databaseError',
 }
 
 function normalizePhone(raw: string): string {

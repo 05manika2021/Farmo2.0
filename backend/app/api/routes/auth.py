@@ -75,5 +75,6 @@ def _error_to_status(error_code: str) -> int:
         "OTP_MAX_ATTEMPTS": 429,
         "OTP_NOT_FOUND": 401,
         "OTP_VERIFICATION_FAILED": 401,
+        "OTP_DATABASE_ERROR": 500,
     }
     return mapping.get(error_code, 400)

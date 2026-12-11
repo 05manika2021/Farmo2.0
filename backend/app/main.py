@@ -72,6 +72,12 @@ async def global_exception_handler(request: Request, exc: Exception):
         status_code=500,
         content={
             "success": False,
+            # "detail" is the shape the web client reads (see src/lib/api.ts).
+            # "error" is kept so existing consumers do not break.
+            "detail": {
+                "error_code": "INTERNAL_SERVER_ERROR",
+                "message": "An unexpected error occurred. Please try again later.",
+            },
             "error": {
                 "code": "INTERNAL_SERVER_ERROR",
                 "message": "An unexpected error occurred. Please try again later.",
@@ -104,6 +110,10 @@ async def not_found_handler(request: Request, exc):
         status_code=404,
         content={
             "success": False,
+            "detail": {
+                "error_code": "NOT_FOUND",
+                "message": "The requested resource was not found.",
+            },
             "error": {
                 "code": "NOT_FOUND",
                 "message": "The requested resource was not found.",
