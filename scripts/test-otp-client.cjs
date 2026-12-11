@@ -34,7 +34,7 @@ execFileSync(
   { stdio: 'inherit' },
 );
 
-process.env.NEXT_PUBLIC_API_BASE_URL = API_BASE;
+process.env.BACKEND_API_BASE_URL = API_BASE;
 const api = require(path.join(outDir, 'api.js'));
 
 // ── fetch stub ──────────────────────────────────────────────────────────────
