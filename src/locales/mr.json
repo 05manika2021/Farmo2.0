@@ -114,6 +114,7 @@
   "home.loadingPrices": "किंमती लोड होत आहेत...",
   "home.noPrices": "यासाठी किंमती उपलब्ध नाहीत",
   "home.fetchingData": "डेटा मिळवत आहे...",
+  "home.today": "आज",
 
   "mandi.title": "किंमत आणि निव्वळ नफा",
   "mandi.expectedNetProfit": "खर्चानंतर किती कमवू शकता",
@@ -220,7 +221,9 @@
   "settings.preferences": "प्राधान्ये",
   "settings.language": "भाषा",
   "settings.priceAlerts": "किंमत सूचना",
+  "settings.priceAlertsValue": "चालू · ₹2,200 मर्यादा",
   "settings.notificationMethod": "सूचना पद्धत",
+  "settings.notificationValue": "आवाज + SMS",
   "settings.support": "सहाय्य",
   "settings.helpFaq": "मदत आणि वारंवार विचारले जाणारे प्रश्न",
   "settings.callHelpline": "किसान हेल्पलाइनवर कॉल करा",

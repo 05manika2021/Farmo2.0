@@ -7,6 +7,7 @@ import BottomNav from '@/components/BottomNav'
 import { useApp } from '@/contexts/AppContext'
 import { calculateProfit, getNearbyMarkets } from '@/lib/api'
 import { useT } from '@/hooks/useT'
+import { cropLabel } from '@/lib/i18n'
 
 const CROPS = ['Wheat 🌾', 'Cotton 🪡', 'Soybean 🌱', 'Maize 🌽']
 const CROP_NAMES = ['wheat', 'cotton', 'soybean', 'maize'] as const
@@ -147,7 +148,7 @@ export default function MandiPage() {
                   crop === i ? 'bg-primary text-white border-primary' : 'bg-card border-border text-foreground'
                 }`}
               >
-                {c}
+                {cropLabel(t, c)}
               </button>
             ))}
           </div>
@@ -164,7 +165,7 @@ export default function MandiPage() {
               )}
             </span>
           </div>
-          <p className="text-secondary text-sm font-semibold">{qty} {t('mandi.quintal')} {CROPS[crop].split(' ')[0]}</p>
+          <p className="text-secondary text-sm font-semibold">{qty} {t('mandi.quintal')} {cropLabel(t, CROPS[crop])}</p>
           {dataStatus && (
             <span className={`inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full ${
               dataStatus === 'LIVE' ? 'bg-green-500/20 text-green-200' : 'bg-yellow-500/20 text-yellow-200'
@@ -177,7 +178,7 @@ export default function MandiPage() {
             <div>
               <p className="text-white/50 text-xs">{t('mandi.mandiPrice')}</p>
               <p className="text-white font-bold text-lg">
-                {fetching ? '...' : `₹${basePrice.toLocaleString('en-IN')}/qtl`}
+                {fetching ? '...' : `₹${basePrice.toLocaleString('en-IN')}${t('price.perQtl')}`}
               </p>
             </div>
             <div className="text-right">
@@ -213,8 +214,8 @@ export default function MandiPage() {
           <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-3">{t('mandi.costBreakdown')}</p>
           <div className="space-y-3">
             {[
-              { label: `Mandi Price (₹${basePrice} × ${qty} qtl)`, value: `₹${grossRevenue.toLocaleString('en-IN')}`, positive: true },
-              { label: `Transport (₹${qty > 0 ? Math.round(transportCost / qty) : 0} × ${qty} qtl)`, value: `−₹${transportCost.toLocaleString('en-IN')}`, positive: false },
+              { label: `${t('mandi.mandiPriceCalc')} (₹${basePrice} × ${qty} ${t('mandi.quintal')})`, value: `₹${grossRevenue.toLocaleString('en-IN')}`, positive: true },
+              { label: `${t('mandi.transportCalc')} (₹${qty > 0 ? Math.round(transportCost / qty) : 0} × ${qty} ${t('mandi.quintal')})`, value: `−₹${transportCost.toLocaleString('en-IN')}`, positive: false },
               { label: t('mandi.mandiCommission'), value: `−₹${Math.round(grossRevenue * 0.02).toLocaleString('en-IN')}`, positive: false },
             ].map((row) => (
               <div key={row.label} className="flex justify-between items-center">
@@ -239,8 +240,8 @@ export default function MandiPage() {
             <circle cx="10" cy="6.5" r="0.8" fill="#18594B"/>
           </svg>
           <div>
-            <p className="text-xs font-semibold text-foreground">{nearestMarketName} · {nearestMarketDist} km away</p>
-            <p className="text-xs text-muted-foreground">Last updated: 9:30 AM · Arrivals: {arrivalCount} bags</p>
+            <p className="text-xs font-semibold text-foreground">{nearestMarketName} · {nearestMarketDist} {t('mandi.kmAway')}</p>
+            <p className="text-xs text-muted-foreground">{t('mandi.lastUpdated')}: 9:30 AM · {t('mandi.arrivals')}: {arrivalCount} {t('mandi.bags')}</p>
           </div>
         </div>
 

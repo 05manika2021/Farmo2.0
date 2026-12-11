@@ -246,7 +246,7 @@ export default function VoiceListeningPage() {
         <div className="mt-4 p-4 bg-white/5 rounded-2xl">
           <p className="text-xs text-white/50 text-center mb-2 font-semibold">{t('voice.trySaying')}</p>
           <div className="flex flex-wrap gap-2 justify-center">
-            {['गेहूं का भाव', 'Best mandi today', 'Sell or wait?'].map((s) => (
+            {[t('chat.suggestPrice'), t('chat.suggestMarket'), t('chat.suggestSellWait')].map((s) => (
               <span key={s} className="text-xs text-white/70 bg-white/10 px-3 py-1.5 rounded-full font-medium">
                 {s}
               </span>

@@ -5,6 +5,7 @@ import TopBar from '@/components/TopBar'
 import BottomNav from '@/components/BottomNav'
 import { useApp } from '@/contexts/AppContext'
 import { useT } from '@/hooks/useT'
+import { languageName, cropLabel } from '@/lib/i18n'
 
 const cropEmoji: Record<string, string> = {
   Wheat: '🌾',
@@ -17,11 +18,14 @@ export default function SettingsPage() {
   const { state } = useApp()
   const t = useT()
 
-  const displayName = state.name || 'Farmer'
+  const displayName = state.name || t('home.farmer')
   const formattedPhone = state.phone
     ? '+91 XXXXX ' + String(state.phone).slice(-5)
     : '+91 XXXXX XXXXX'
-  const cropTags = (state.crops || []).map((c) => `${c} ${cropEmoji[c] || '🌱'}`)
+  const cropTags = (state.crops || []).map((c) => ({
+    key: c,
+    text: `${cropLabel(t, c)} ${cropEmoji[c] || '🌱'}`,
+  }))
 
   return (
     <div className="flex flex-col min-h-full bg-background screen-enter">
@@ -47,8 +51,8 @@ export default function SettingsPage() {
 
         <div className="flex gap-2 mt-4 flex-wrap">
           {cropTags.length > 0 ? cropTags.map((c) => (
-            <span key={c} className="text-xs font-semibold bg-white/10 text-white px-3 py-1.5 rounded-full">
-              {c}
+            <span key={c.key} className="text-xs font-semibold bg-white/10 text-white px-3 py-1.5 rounded-full">
+              {c.text}
             </span>
           )) : (
             <span className="text-xs font-semibold bg-white/10 text-white px-3 py-1.5 rounded-full">
@@ -77,7 +81,7 @@ export default function SettingsPage() {
           <div className="bg-card rounded-2xl border border-border overflow-hidden">
             {[
               { icon: '👤', label: t('settings.editNameAge'), value: displayName },
-              { icon: '🌾', label: t('settings.myCrops'), value: (state.crops || []).join(', ') || t('settings.noCrops') },
+              { icon: '🌾', label: t('settings.myCrops'), value: (state.crops || []).map((c) => cropLabel(t, c)).join(', ') || t('settings.noCrops') },
               { icon: '📍', label: t('settings.village'), value: state.villageName || t('settings.locationNotSet') },
             ].map((item, i, arr) => (
               <button
@@ -103,9 +107,9 @@ export default function SettingsPage() {
           <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2 px-1">{t('settings.preferences')}</p>
           <div className="bg-card rounded-2xl border border-border overflow-hidden">
             {[
-              { icon: '🌐', label: t('settings.language'), value: state.language || 'Hindi' },
-              { icon: '🔔', label: t('settings.priceAlerts'), value: 'On · ₹2,200 threshold' },
-              { icon: '📱', label: t('settings.notificationMethod'), value: 'Voice + SMS' },
+              { icon: '🌐', label: t('settings.language'), value: languageName(state.language) },
+              { icon: '🔔', label: t('settings.priceAlerts'), value: t('settings.priceAlertsValue') },
+              { icon: '📱', label: t('settings.notificationMethod'), value: t('settings.notificationValue') },
             ].map((item, i, arr) => (
               <button
                 key={item.label}

@@ -7,21 +7,9 @@ import Button from '@/components/Button'
 import { useApp } from '@/contexts/AppContext'
 import { createProfile, addCrop, reverseGeocode } from '@/lib/api'
 import { useT } from '@/hooks/useT'
+import { cropLabel } from '@/lib/i18n'
 
 const CROPS = ['Wheat', 'Rice', 'Cotton', 'Soybean', 'Maize', 'Sugarcane', 'Tomato', 'Onion', 'Potato', 'Pulses']
-
-const CROP_KEYS: Record<string, string> = {
-  Wheat: 'crop.wheat',
-  Rice: 'crop.rice',
-  Cotton: 'crop.cotton',
-  Soybean: 'crop.soybean',
-  Maize: 'crop.maize',
-  Sugarcane: 'crop.sugarcane',
-  Tomato: 'crop.tomato',
-  Onion: 'crop.onion',
-  Potato: 'crop.potato',
-  Pulses: 'crop.pulses',
-}
 
 export default function ProfilePage() {
   const router = useRouter()
@@ -215,7 +203,7 @@ export default function ProfilePage() {
           <div className="flex flex-wrap gap-2.5">
             {CROPS.map((crop) => {
               const selected = selectedCrops.includes(crop)
-              const label = t(CROP_KEYS[crop] || crop)
+              const label = cropLabel(t, crop)
               return (
                 <button
                   key={crop}
@@ -235,7 +223,7 @@ export default function ProfilePage() {
           {selectedCrops.length > 0 && (
             <div className="mt-5 p-3.5 bg-secondary/15 rounded-2xl">
               <p className="text-xs font-semibold text-foreground">
-                {t('profile.selected')}: {selectedCrops.map((c) => t(CROP_KEYS[c] || c)).join(', ')}
+                {t('profile.selected')}: {selectedCrops.map((c) => cropLabel(t, c)).join(', ')}
               </p>
             </div>
           )}

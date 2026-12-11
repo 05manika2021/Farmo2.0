@@ -114,6 +114,7 @@
   "home.loadingPrices": "કિંમતો લોડ થઈ રહી છે...",
   "home.noPrices": "માટે કોઈ કિંમતો ઉપલબ્ધ નથી",
   "home.fetchingData": "ડેટા મેળવી રહ્યા છીએ...",
+  "home.today": "આજે",
 
   "mandi.title": "કિંમત અને ચોખ્ખો નફો",
   "mandi.expectedNetProfit": "ખર્ચ પછી કેટલું કમાઈ શકો છો",
@@ -220,7 +221,9 @@
   "settings.preferences": "પસંદગીઓ",
   "settings.language": "ભાષા",
   "settings.priceAlerts": "કિંમત ચેતવણીઓ",
+  "settings.priceAlertsValue": "ચાલુ · ₹2,200 મર્યાદા",
   "settings.notificationMethod": "સૂચના પદ્ધતિ",
+  "settings.notificationValue": "અવાજ + SMS",
   "settings.support": "સપોર્ટ",
   "settings.helpFaq": "મદદ અને FAQ",
   "settings.callHelpline": "કિસાન હેલ્પલાઈન પર કૉલ કરો",

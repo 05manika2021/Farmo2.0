@@ -8,6 +8,7 @@ import BottomNav from '@/components/BottomNav'
 import { useApp } from '@/contexts/AppContext'
 import { compareMarkets } from '@/lib/api'
 import { useT } from '@/hooks/useT'
+import { cropLabel } from '@/lib/i18n'
 
 type Sort = 'profit' | 'price' | 'distance'
 
@@ -32,7 +33,6 @@ export default function ComparisonPage() {
   const [markets, setMarkets] = useState<MarketItem[]>([])
   const [cropName, setCropName] = useState('')
   const quantity = state.quantity
-  const [quantityUnit] = useState('quintal')
 
   const fetchData = useCallback(async () => {
     setLoading(true)
@@ -46,7 +46,7 @@ export default function ComparisonPage() {
       const result = await compareMarkets({
         crop,
         quantity,
-        quantity_unit: quantityUnit,
+        quantity_unit: 'quintal',
         latitude: lat,
         longitude: lon,
       }) as { markets: any[]; recommended_market_id?: number; recommendation_reason?: string } | null
@@ -111,7 +111,7 @@ export default function ComparisonPage() {
         <div className="flex items-center gap-2">
           <span className="text-xl">🌾</span>
           <div>
-            <p className="text-sm font-bold text-foreground">{displayCrop} · {quantity} {quantityUnit}</p>
+            <p className="text-sm font-bold text-foreground">{cropLabel(t, displayCrop)} · {quantity} {t('mandi.quintal')}</p>
             <p className="text-xs text-muted-foreground">{sorted.length} {t('comparison.mandisInRange')}</p>
           </div>
         </div>
@@ -213,8 +213,8 @@ export default function ComparisonPage() {
 
         <p className="text-xs text-muted-foreground text-center pt-2">
           {sorted.length > 0 && sorted[0].dataStatus
-            ? `${sorted[0].dataStatus} · ${t('comparison.netProfitFor')} ${quantity} ${quantityUnit}`
-            : `${t('comparison.netProfitFor')} ${quantity} ${quantityUnit}`}
+            ? `${sorted[0].dataStatus} · ${t('comparison.netProfitFor')} ${quantity} ${t('mandi.quintal')}`
+            : `${t('comparison.netProfitFor')} ${quantity} ${t('mandi.quintal')}`}
         </p>
       </div>
 

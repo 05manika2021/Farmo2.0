@@ -114,6 +114,7 @@
   "home.loadingPrices": "Loading prices...",
   "home.noPrices": "No prices available for",
   "home.fetchingData": "Fetching data...",
+  "home.today": "Today",
 
   "mandi.title": "Price & Net Profit",
   "mandi.expectedNetProfit": "What you can earn after costs",
@@ -220,7 +221,9 @@
   "settings.preferences": "Preferences",
   "settings.language": "Language",
   "settings.priceAlerts": "Price Alerts",
+  "settings.priceAlertsValue": "On · ₹2,200 threshold",
   "settings.notificationMethod": "Notification Method",
+  "settings.notificationValue": "Voice + SMS",
   "settings.support": "Support",
   "settings.helpFaq": "Help & FAQ",
   "settings.callHelpline": "Call Kisan Helpline",

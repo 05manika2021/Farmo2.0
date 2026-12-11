@@ -7,6 +7,7 @@ import BottomNav from '@/components/BottomNav'
 import { useApp } from '@/contexts/AppContext'
 import { getCurrentPrices, calculateProfit } from '@/lib/api'
 import { useT } from '@/hooks/useT'
+import { cropLabel } from '@/lib/i18n'
 
 interface PriceItem {
   market_id: number
@@ -82,8 +83,8 @@ export default function HomePage() {
       icon: '₹',
       title: t('home.checkPrice'),
       desc: bestMarket
-        ? `${crop} · ${bestMarket.market_name} · Today`
-        : `${crop} · ${t('home.fetchingData')}`,
+        ? `${cropLabel(t, crop)} · ${bestMarket.market_name} · ${t('home.today')}`
+        : `${cropLabel(t, crop)} · ${t('home.fetchingData')}`,
       highlight: loadingProfit ? '...' : bestMarket ? `₹${bestMarket.net_profit.toLocaleString('en-IN')}` : '—',
       highlightLabel: t('home.netProfitAcre'),
       href: '/mandi',
@@ -236,7 +237,7 @@ export default function HomePage() {
                 </div>
               ))
             ) : (
-              <p className="text-xs text-muted-foreground">{t('home.noPrices')} {crop}</p>
+              <p className="text-xs text-muted-foreground">{t('home.noPrices')} {cropLabel(t, crop)}</p>
             )}
           </div>
         </div>

@@ -114,6 +114,7 @@
   "home.loadingPrices": "মূল্য লোড হচ্ছে...",
   "home.noPrices": "এর জন্য কোনো মূল্য পাওয়া যায়নি",
   "home.fetchingData": "তথ্য সংগ্রহ করছে...",
+  "home.today": "আজ",
 
   "mandi.title": "মূল্য ও নিট লাভ",
   "mandi.expectedNetProfit": "খরচের পরে কত আয় করতে পারেন",
@@ -220,7 +221,9 @@
   "settings.preferences": "পছন্দ",
   "settings.language": "ভাষা",
   "settings.priceAlerts": "মূল্য সতর্কতা",
+  "settings.priceAlertsValue": "চালু · ₹2,200 সীমা",
   "settings.notificationMethod": "বিজ্ঞপ্তি পদ্ধতি",
+  "settings.notificationValue": "ভয়েস + SMS",
   "settings.support": "সহায়তা",
   "settings.helpFaq": "সাহায্য ও FAQ",
   "settings.callHelpline": "কিসান হেল্পলাইনে কল করুন",

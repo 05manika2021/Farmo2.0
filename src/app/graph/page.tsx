@@ -8,6 +8,7 @@ import BottomNav from '@/components/BottomNav'
 import { useApp } from '@/contexts/AppContext'
 import { getPriceTrend, getNearbyMarkets } from '@/lib/api'
 import { useT } from '@/hooks/useT'
+import { cropLabel } from '@/lib/i18n'
 
 const RANGES = [
   { key: '7D', days: 7 },
@@ -44,10 +45,11 @@ interface Market {
 }
 
 const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?: TooltipPayload[]; label?: string }) => {
+  const t = useT()
   if (active && payload?.length) {
     return (
       <div className="bg-foreground text-white px-3 py-2 rounded-xl shadow-lg text-xs">
-        <p className="font-semibold">₹{payload[0].value.toLocaleString('en-IN')}/qtl</p>
+        <p className="font-semibold">₹{payload[0].value.toLocaleString('en-IN')}{t('price.perQtl')}</p>
         <p className="text-white/60">{label}</p>
       </div>
     )
@@ -55,10 +57,11 @@ const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?:
   return null
 }
 
-function formatDate(dateStr: string): string {
+function formatDate(dateStr: string, locale: string): string {
   const d = new Date(dateStr)
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-  return `${months[d.getMonth()]} ${d.getDate()}`
+  // Browser locale data gives the right month names for every app language
+  // without shipping twelve month keys per locale file.
+  return d.toLocaleDateString(locale, { month: 'short', day: 'numeric' })
 }
 
 export default function GraphPage() {
@@ -103,7 +106,7 @@ export default function GraphPage() {
   const handleRangeChange = (i: number) => setRange(i)
 
   const chartData: HistoryPoint[] = trendData
-    ? trendData.history.map((h) => ({ date: formatDate(h.date), price: h.price }))
+    ? trendData.history.map((h) => ({ date: formatDate(h.date, state.language), price: h.price }))
     : []
 
   const prices = chartData.map((d) => d.price)
@@ -131,7 +134,7 @@ export default function GraphPage() {
                   crop === i ? 'bg-primary text-white border-primary' : 'bg-card border-border text-foreground'
                 }`}
               >
-                {c}
+                {cropLabel(t, c)}
               </button>
             ))}
           </div>
@@ -147,7 +150,7 @@ export default function GraphPage() {
               <div className="flex-1 p-4 bg-card rounded-2xl border border-border">
                 <p className="text-xs text-muted-foreground mb-1">{t('graph.current')}</p>
                 <p className="text-2xl font-black text-foreground">₹{latest.toLocaleString('en-IN')}</p>
-                <p className="text-xs text-muted-foreground">/quintal</p>
+                <p className="text-xs text-muted-foreground">{t('price.perQtl')}</p>
               </div>
               <div className="flex-1 p-4 bg-card rounded-2xl border border-border">
                 <p className="text-xs text-muted-foreground mb-1">{t('graph.change')}</p>

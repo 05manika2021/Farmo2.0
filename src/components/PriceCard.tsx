@@ -1,6 +1,7 @@
 'use client'
 
 import { useT } from '@/hooks/useT'
+import { cropLabel } from '@/lib/i18n'
 
 interface PriceCardProps {
   crop: string
@@ -58,7 +59,7 @@ export default function PriceCard({
         <div className="flex items-center gap-2">
           <span className="text-2xl leading-none">{cropIcon}</span>
           <div>
-            <p className="text-sm font-semibold text-foreground leading-tight">{crop}</p>
+            <p className="text-sm font-semibold text-foreground leading-tight">{cropLabel(t, crop)}</p>
             <p className="text-xs text-muted-foreground">{market} · {distance}</p>
           </div>
         </div>

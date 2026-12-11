@@ -1,6 +1,10 @@
 'use client'
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react'
+import { SUPPORTED_LANGUAGES } from '@/lib/i18n'
+
+const LANGUAGE_KEY = 'farmo_language'
+const DEFAULT_LANGUAGE = 'hi'
 
 interface AppState {
   language: string
@@ -33,7 +37,7 @@ const AppContext = createContext<AppContextType | undefined>(undefined)
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<AppState>({
-    language: 'hi',
+    language: DEFAULT_LANGUAGE,
     phone: '',
     name: '',
     age: '',
@@ -50,14 +54,27 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const savedToken = localStorage.getItem('farmo_token')
     const savedFarmerId = localStorage.getItem('farmer_id')
+    // Restore the language the user picked on /language so a reload keeps it.
+    // Ignore values we have no locale file for: they would render English.
+    const savedLanguage = localStorage.getItem(LANGUAGE_KEY)
+    const language =
+      savedLanguage && SUPPORTED_LANGUAGES.includes(savedLanguage)
+        ? savedLanguage
+        : null
     setState((s) => ({
       ...s,
       token: savedToken ?? s.token,
       farmerId: savedFarmerId ? Number(savedFarmerId) : s.farmerId,
+      language: language ?? s.language,
     }))
   }, [])
 
-  const setLanguage = (language: string) => setState((s) => ({ ...s, language }))
+  const setLanguage = (language: string) => {
+    if (SUPPORTED_LANGUAGES.includes(language)) {
+      localStorage.setItem(LANGUAGE_KEY, language)
+    }
+    setState((s) => ({ ...s, language }))
+  }
   const setPhone = (phone: string) => setState((s) => ({ ...s, phone }))
   const setProfile = (name: string, age: string, village: string) =>
     setState((s) => ({ ...s, name, age, village }))

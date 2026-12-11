@@ -114,6 +114,7 @@
   "home.loadingPrices": "ਕੀਮਤਾਂ ਲੋਡ ਹੋ ਰਹੀਆਂ ਹਨ...",
   "home.noPrices": "ਦੀਆਂ ਕੋਈ ਕੀਮਤਾਂ ਉਪਲਬਧ ਨਹੀਂ",
   "home.fetchingData": "ਡਾਟਾ ਪ੍ਰਾਪਤ ਕਰ ਰਿਹਾ ਹੈ...",
+  "home.today": "ਅੱਜ",
 
   "mandi.title": "ਕੀਮਤ ਅਤੇ ਨੈੱਟ ਮੁਨਾਫ਼ਾ",
   "mandi.expectedNetProfit": "ਖਰਚ ਤੋਂ ਬਾਅਦ ਕਿੰਨਾ ਕਮਾ ਸਕਦੇ ਹੋ",
@@ -220,7 +221,9 @@
   "settings.preferences": "ਤਰਜੀਹਾਂ",
   "settings.language": "ਭਾਸ਼ਾ",
   "settings.priceAlerts": "ਕੀਮਤ ਚੇਤਾਵਨੀਆਂ",
+  "settings.priceAlertsValue": "ਚਾਲੂ · ₹2,200 ਹੱਦ",
   "settings.notificationMethod": "ਸੂਚਨਾ ਵਿਧੀ",
+  "settings.notificationValue": "ਆਵਾਜ਼ + SMS",
   "settings.support": "ਸਹਾਇਤਾ",
   "settings.helpFaq": "ਮਦਦ ਅਤੇ ਅਕਸਰ ਪੁੱਛੇ ਜਾਂਦੇ ਸਵਾਲ",
   "settings.callHelpline": "ਕਿਸਾਨ ਹੈਲਪਲਾਈਨ ਤੇ ਕਾਲ ਕਰੋ",

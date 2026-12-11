@@ -1,26 +1,25 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Button from '@/components/Button'
 import { useApp } from '@/contexts/AppContext'
 import { useT } from '@/hooks/useT'
-
-const LANGUAGES = [
-  { code: 'hi', name: 'हिंदी', english: 'Hindi', flag: '🇮🇳' },
-  { code: 'mr', name: 'मराठी', english: 'Marathi', flag: '🇮🇳' },
-  { code: 'pa', name: 'ਪੰਜਾਬੀ', english: 'Punjabi', flag: '🇮🇳' },
-  { code: 'gu', name: 'ગુજરાતી', english: 'Gujarati', flag: '🇮🇳' },
-  { code: 'kn', name: 'ಕನ್ನಡ', english: 'Kannada', flag: '🇮🇳' },
-  { code: 'te', name: 'తెలుగు', english: 'Telugu', flag: '🇮🇳' },
-  { code: 'en', name: 'English', english: 'English', flag: '🇬🇧' },
-]
+import { SUPPORTED_LANGUAGES, AVAILABLE_LANGUAGES } from '@/lib/i18n'
 
 export default function LanguagePage() {
   const router = useRouter()
-  const { setLanguage } = useApp()
+  const { setLanguage, state } = useApp()
   const t = useT()
   const [selected, setSelected] = useState('hi')
+
+  // Pre-select the language already saved, so reopening this screen shows
+  // the current choice instead of always highlighting Hindi.
+  useEffect(() => {
+    if (SUPPORTED_LANGUAGES.includes(state.language)) {
+      setSelected(state.language)
+    }
+  }, [state.language])
 
   const handleContinue = () => {
     setLanguage(selected)
@@ -44,7 +43,7 @@ export default function LanguagePage() {
       </div>
 
       <div className="flex-1 px-4 py-5 space-y-3 overflow-y-auto no-scrollbar">
-        {LANGUAGES.map((lang) => {
+        {AVAILABLE_LANGUAGES.map((lang) => {
           const isSelected = selected === lang.code
           return (
             <button

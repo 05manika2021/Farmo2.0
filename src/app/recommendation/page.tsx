@@ -7,6 +7,7 @@ import BottomNav from '@/components/BottomNav'
 import { useApp } from '@/contexts/AppContext'
 import { sellWait, calculateProfit, getWeather, getPriceTrend, chat } from '@/lib/api'
 import { useT } from '@/hooks/useT'
+import { cropLabel } from '@/lib/i18n'
 
 type Verdict = 'sell' | 'wait' | 'sell-elsewhere'
 
@@ -161,7 +162,7 @@ export default function RecommendationPage() {
 
       const message = t('recommendation.askMessage')
         .replace('{qty}', String(quantity))
-        .replace('{crop}', crop)
+        .replace('{crop}', cropLabel(t, crop))
       setAiLoading(true)
       const aiRes = (await chat({
         message,
@@ -301,7 +302,7 @@ export default function RecommendationPage() {
           <span className="text-2xl">🌾</span>
           <div>
             <p className="text-sm font-bold text-foreground">
-              {crop} · {quantity} {t('recommendation.qtl')} · {village}
+              {cropLabel(t, crop)} · {quantity} {t('recommendation.qtl')} · {village}
             </p>
             <p className="text-xs text-muted-foreground flex items-center gap-2 flex-wrap">
               {t('recommendation.basedOn')}

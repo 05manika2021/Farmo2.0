@@ -114,6 +114,7 @@
   "home.loadingPrices": "कीमतें लोड हो रही हैं...",
   "home.noPrices": "के लिए कोई कीमत उपलब्ध नहीं",
   "home.fetchingData": "डेटा प्राप्त हो रहा है...",
+  "home.today": "आज",
 
   "mandi.title": "कीमत और शुद्ध लाभ",
   "mandi.expectedNetProfit": "खर्च के बाद कितना कमा सकते हैं",
@@ -220,7 +221,9 @@
   "settings.preferences": "वरीयताएं",
   "settings.language": "भाषा",
   "settings.priceAlerts": "मूल्य अलर्ट",
+  "settings.priceAlertsValue": "चालू · ₹2,200 सीमा",
   "settings.notificationMethod": "सूचना विधि",
+  "settings.notificationValue": "आवाज़ + SMS",
   "settings.support": "सहायता",
   "settings.helpFaq": "सहायता और अक्सर पूछे जाने वाले प्रश्न",
   "settings.callHelpline": "किसान हेल्पलाइन पर कॉल करें",
