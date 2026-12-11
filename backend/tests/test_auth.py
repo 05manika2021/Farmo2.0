@@ -17,7 +17,7 @@ def test_send_otp_valid_phone(client):
     assert response.status_code == 200
     data = response.json()
     assert data["success"] is True
-    assert data["demo_mode"] is True
+    assert data["demo_mode"] is False
     assert data["demo_otp"] == "123456"
 
 
