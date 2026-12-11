@@ -17,7 +17,9 @@ def test_send_otp_valid_phone(client):
     assert response.status_code == 200
     data = response.json()
     assert data["success"] is True
-    assert data["demo_mode"] is False
+    # tests/conftest.py sets DEMO_MODE=true for the whole suite, so the demo
+    # branch (and the demo_otp below) is what every auth test exercises.
+    assert data["demo_mode"] is True
     assert data["demo_otp"] == "123456"
 
 
